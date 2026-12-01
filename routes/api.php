@@ -258,10 +258,10 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
 
     //     Route::get('/dashboard', [Staf\DashboardController::class, 'index']);
 
-    //     // Referensi dropdown (read-only, tanpa halaman)
-    //     Route::get('/referensi/layanan',  [Staf\ReferensiController::class, 'layanan']);   // form kunjungan
-    //     Route::get('/referensi/obat',     [Staf\ReferensiController::class, 'obat']);      // form pembelian & penyesuaian stok
-    //     Route::get('/referensi/supplier', [Staf\ReferensiController::class, 'supplier']);  // form pembelian obat
+         // Referensi dropdown (read-only, tanpa halaman)
+         Route::get('/referensi/layanan',  [Staf\ReferensiController::class, 'layanan']);   // form kunjungan
+         Route::get('/referensi/obat',     [Staf\ReferensiController::class, 'obat']);      // form pembelian & penyesuaian stok
+         Route::get('/referensi/supplier', [Staf\ReferensiController::class, 'supplier']);  // form pembelian obat
 
     //     // --- Pendaftaran pasien ---
     //     // Hapus pasien ditolak (409) bila sudah punya kehamilan/kunjungan.
@@ -302,29 +302,29 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
 
            Route::get('/jadwal-kontrol', [Staf\JadwalKontrolController::class, 'index']);
 
-    //     // --- Kasir ---
-    //     Route::apiResource('tagihan', Staf\TagihanController::class)
-    //         ->only(['index', 'show'])
-    //         ->parameters(['tagihan' => 'kunjungan']);
+         // --- Kasir ---
+         Route::apiResource('tagihan', Staf\TagihanController::class)
+             ->only(['index', 'show'])
+             ->parameters(['tagihan' => 'kunjungan']);
 
-    //     // Tanpa edit/hapus: transaksi dibatalkan, bukan diubah/dihapus.
-    //     Route::apiResource('transaksi', Staf\TransaksiController::class)
-    //         ->only(['index', 'store', 'show']);
-    //     Route::patch('/transaksi/{transaksi}/batal', Staf\TransaksiBatalController::class);
-    //     Route::get('/struk', Staf\StrukController::class);   // ?transaksi_id=
+         // Tanpa edit/hapus: transaksi dibatalkan, bukan diubah/dihapus.
+         Route::apiResource('transaksi', Staf\TransaksiController::class)
+             ->only(['index', 'store', 'show']);
+         Route::patch('/transaksi/{transaksi}/batal', Staf\TransaksiBatalController::class);
+         Route::get('/struk', Staf\StrukController::class);   // ?transaksi_id=
 
     //     // --- Obat, supplier & stok ---
     //     Route::apiResource('obat', Staf\ObatController::class);
     //     Route::get('/obat-stok', Staf\ObatStokController::class);
     //     Route::apiResource('supplier', Staf\SupplierController::class);
 
-    //     Route::apiResource('pembelian-obat', Staf\PembelianObatController::class)
-    //         ->parameters(['pembelian-obat' => 'pembelian_obat']);
+         Route::apiResource('pembelian-obat', Staf\PembelianObatController::class)
+             ->parameters(['pembelian-obat' => 'pembelian_obat']);
 
-    //     // Tanpa edit/hapus: log audit stok tidak boleh diubah.
-    //     Route::apiResource('penyesuaian-stok', Staf\PenyesuaianStokController::class)
-    //         ->only(['index', 'store', 'show'])
-    //         ->parameters(['penyesuaian-stok' => 'penyesuaian_stok']);
+         // Tanpa edit/hapus: log audit stok tidak boleh diubah.
+         Route::apiResource('penyesuaian-stok', Staf\PenyesuaianStokController::class)
+             ->only(['index', 'store', 'show'])
+             ->parameters(['penyesuaian-stok' => 'penyesuaian_stok']);
     });
 
     // /*
@@ -339,9 +339,9 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
 
          Route::get('/dashboard', [Owner\DashboardController::class, 'index']);
 
-    //     // Katalog laporan untuk menu (6 grup, bukan 34 menu datar)
-    //     Route::get('/laporan',           [Owner\LaporanKatalogController::class, 'index']);
-    //     Route::get('/laporan/ringkasan', [Owner\LaporanRingkasanController::class, 'index']);
+         // Katalog laporan untuk menu (6 grup, bukan 34 menu datar)
+         Route::get('/laporan',           [Owner\LaporanKatalogController::class, 'index']);
+         Route::get('/laporan/ringkasan', [Owner\LaporanRingkasanController::class, 'index']);
 
     //     // Laporan - Keuangan
     //     Route::get('/laporan/keuangan/pendapatan-harian',     Owner\Keuangan\PendapatanHarianController::class);
@@ -354,7 +354,7 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
     //     Route::get('/laporan/keuangan/transaksi',             Owner\Keuangan\DaftarTransaksiController::class);
     //     Route::get('/laporan/keuangan/transaksi-batal',       Owner\Keuangan\TransaksiBatalController::class);
     //     Route::get('/laporan/keuangan/pengeluaran-pembelian', Owner\Keuangan\PengeluaranPembelianController::class);
-    //     Route::get('/laporan/keuangan/laba-rugi',             Owner\Keuangan\LabaRugiController::class);
+         Route::get('/laporan/keuangan/laba-rugi',             Owner\Keuangan\LabaRugiController::class);
 
     //     // Laporan - Kunjungan
     //     Route::get('/laporan/kunjungan/harian',       Owner\Kunjungan\KunjunganHarianController::class);
