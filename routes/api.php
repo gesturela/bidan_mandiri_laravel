@@ -172,21 +172,21 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
     // | 2. BIDAN  ->  /api/bidan/*
     // |----------------------------------------------------------------------
     // */
-    // Route::middleware('role.filter:bidan')->prefix('bidan')->name('bidan.')->group(function () {
+    Route::middleware('role.filter:bidan')->prefix('bidan')->name('bidan.')->group(function () {
 
     //     Route::get('/dashboard', [Bidan\DashboardController::class, 'index']);
 
-    //     // Referensi dropdown (read-only, tanpa halaman)
-    //     Route::get('/referensi/layanan',         [Bidan\ReferensiController::class, 'layanan']);
-    //     Route::get('/referensi/jenis-imunisasi', [Bidan\ReferensiController::class, 'jenisImunisasi']);
-    //     Route::get('/referensi/metode-kb',       [Bidan\ReferensiController::class, 'metodeKb']);
-    //     Route::get('/referensi/obat',            [Bidan\ReferensiController::class, 'obat']);
+         // Referensi dropdown (read-only, tanpa halaman)
+         Route::get('/referensi/layanan',         [Bidan\ReferensiController::class, 'layanan']);
+         Route::get('/referensi/jenis-imunisasi', [Bidan\ReferensiController::class, 'jenisImunisasi']);
+         Route::get('/referensi/metode-kb',       [Bidan\ReferensiController::class, 'metodeKb']);
+         Route::get('/referensi/obat',            [Bidan\ReferensiController::class, 'obat']);
 
-    //     // --- Antrian & riwayat ---
-    //     Route::apiResource('antrian', Bidan\AntrianController::class)
-    //         ->only(['index', 'show'])
-    //         ->parameters(['antrian' => 'kunjungan']);
-    //     Route::patch('/antrian/{kunjungan}/panggil', Bidan\AntrianPanggilController::class);
+           // --- Antrian & riwayat ---
+           Route::apiResource('antrian', Bidan\AntrianController::class)
+               ->only(['index', 'show'])
+               ->parameters(['antrian' => 'kunjungan']);
+           Route::patch('/antrian/{kunjungan}/panggil', Bidan\AntrianPanggilController::class);
 
     //     Route::apiResource('riwayat-kunjungan', Bidan\RiwayatKunjunganController::class)
     //         ->only(['index', 'show'])
@@ -211,50 +211,50 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
     //     Route::apiResource('kehamilan', Bidan\KehamilanController::class);
     //     Route::patch('/kehamilan/{kehamilan}/selesai', Bidan\KehamilanSelesaiController::class);
 
-    //     // --- Pemeriksaan (rekam medis: tanpa destroy) ---
-    //     Route::apiResource('pemeriksaan', Bidan\PemeriksaanController::class)
-    //         ->only(['index', 'store', 'show', 'update']);
-    //     Route::patch('/pemeriksaan/{pemeriksaan}/selesai', Bidan\PemeriksaanSelesaiController::class);
+         // --- Pemeriksaan (rekam medis: tanpa destroy) ---
+         Route::apiResource('pemeriksaan', Bidan\PemeriksaanController::class)
+             ->only(['index', 'store', 'show', 'update']);
+         Route::patch('/pemeriksaan/{pemeriksaan}/selesai', Bidan\PemeriksaanSelesaiController::class);
 
-    //     // Resep  ?pemeriksaan_id=
-    //     // key gabungan (pemeriksaan_id, obat_id) -> halaman mandiri; parent lewat query/body, bukan URL.
-    //     Route::controller(Bidan\ResepController::class)->prefix('resep')->group(function () {
-    //         Route::get('/',        'index');
-    //         Route::post('/',       'store');
-    //         Route::get('/detail',  'show');
-    //         Route::put('/detail',  'update');
-    //         Route::delete('/detail', 'destroy');
-    //     });
-    //     // Imunisasi  ?pemeriksaan_id=
-    //     // key gabungan (pemeriksaan_id, jenis_imunisasi_id) -> halaman mandiri; parent lewat query/body, bukan URL.
-    //     Route::controller(Bidan\ImunisasiController::class)->prefix('imunisasi')->group(function () {
-    //         Route::get('/',        'index');
-    //         Route::post('/',       'store');
-    //         Route::get('/detail',  'show');
-    //         Route::put('/detail',  'update');
-    //         Route::delete('/detail', 'destroy');
-    //     });
+         // Resep  ?pemeriksaan_id=
+         // key gabungan (pemeriksaan_id, obat_id) -> halaman mandiri; parent lewat query/body, bukan URL.
+         Route::controller(Bidan\ResepController::class)->prefix('resep')->group(function () {
+             Route::get('/',        'index');
+             Route::post('/',       'store');
+             Route::get('/detail',  'show');
+             Route::put('/detail',  'update');
+             Route::delete('/detail', 'destroy');
+         });
+         // Imunisasi  ?pemeriksaan_id=
+         // key gabungan (pemeriksaan_id, jenis_imunisasi_id) -> halaman mandiri; parent lewat query/body, bukan URL.
+         Route::controller(Bidan\ImunisasiController::class)->prefix('imunisasi')->group(function () {
+             Route::get('/',        'index');
+             Route::post('/',       'store');
+             Route::get('/detail',  'show');
+             Route::put('/detail',  'update');
+             Route::delete('/detail', 'destroy');
+         });
 
-    //     // --- KB: index semua pelayanan; 1 pemeriksaan = 1 data KB ---
-    //     // KB  index = semua pelayanan; detail ?pemeriksaan_id=
-    //     // key gabungan (pemeriksaan_id, 1:1) -> halaman mandiri; parent lewat query/body, bukan URL.
-    //     Route::controller(Bidan\KbController::class)->prefix('kb')->group(function () {
-    //         Route::get('/',        'index');
-    //         Route::post('/',       'store');
-    //         Route::get('/detail',  'show');
-    //         Route::put('/detail',  'update');
-    //         Route::delete('/detail', 'destroy');
-    //     });
+         // --- KB: index semua pelayanan; 1 pemeriksaan = 1 data KB ---
+         // KB  index = semua pelayanan; detail ?pemeriksaan_id=
+         // key gabungan (pemeriksaan_id, 1:1) -> halaman mandiri; parent lewat query/body, bukan URL.
+         Route::controller(Bidan\KbController::class)->prefix('kb')->group(function () {
+             Route::get('/',        'index');
+             Route::post('/',       'store');
+             Route::get('/detail',  'show');
+             Route::put('/detail',  'update');
+             Route::delete('/detail', 'destroy');
+         });
 
     //     Route::get('/jadwal-kontrol', [Bidan\JadwalKontrolController::class, 'index']);
-    // });
+    });
 
     // /*
     // |----------------------------------------------------------------------
     // | 3. STAF  ->  /api/staf/*
     // |----------------------------------------------------------------------
     // */
-    // Route::middleware('role.filter:staf')->prefix('staf')->name('staf.')->group(function () {
+    Route::middleware('role.filter:staf')->prefix('staf')->name('staf.')->group(function () {
 
     //     Route::get('/dashboard', [Staf\DashboardController::class, 'index']);
 
@@ -282,14 +282,14 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
     //     Route::apiResource('kehamilan', Staf\KehamilanController::class)
     //         ->only(['index', 'store', 'show', 'update']);
 
-    //     // --- Antrian & kunjungan ---
-    //     Route::get('/antrian',       [Staf\AntrianController::class, 'index']);
-    //     Route::get('/antrian/layar', Staf\AntrianLayarController::class); // tampilan monitor
+          // --- Antrian & kunjungan ---
+          Route::get('/antrian',       [Staf\AntrianController::class, 'index']);
+          Route::get('/antrian/layar', Staf\AntrianLayarController::class); // tampilan monitor
 
-    //     // Tanpa destroy: kunjungan dibatalkan, bukan dihapus.
-    //     Route::apiResource('kunjungan', Staf\KunjunganController::class)
-    //         ->only(['index', 'store', 'show', 'update']);
-    //     Route::patch('/kunjungan/{kunjungan}/batal', Staf\KunjunganBatalController::class);
+          // Tanpa destroy: kunjungan dibatalkan, bukan dihapus.
+          Route::apiResource('kunjungan', Staf\KunjunganController::class)
+              ->only(['index', 'store', 'show', 'update']);
+          Route::patch('/kunjungan/{kunjungan}/batal', Staf\KunjunganBatalController::class);
 
     //     // Tarif disalin ke kunjungan_layanan.harga saat ditambahkan.
     //     // Layanan kunjungan  ?kunjungan_id=  (tarif disalin ke kunjungan_layanan.harga)
@@ -300,7 +300,7 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
     //         Route::delete('/detail', 'destroy');
     //     });
 
-    //     Route::get('/jadwal-kontrol', [Staf\JadwalKontrolController::class, 'index']);
+           Route::get('/jadwal-kontrol', [Staf\JadwalKontrolController::class, 'index']);
 
     //     // --- Kasir ---
     //     Route::apiResource('tagihan', Staf\TagihanController::class)
@@ -325,7 +325,7 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
     //     Route::apiResource('penyesuaian-stok', Staf\PenyesuaianStokController::class)
     //         ->only(['index', 'store', 'show'])
     //         ->parameters(['penyesuaian-stok' => 'penyesuaian_stok']);
-    // });
+    });
 
     // /*
     // |----------------------------------------------------------------------
@@ -335,9 +335,9 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
     // |     Owner/Kinerja, Owner/Obat
     // |----------------------------------------------------------------------
     // */
-    // Route::middleware('role.filter:owner')->prefix('owner')->name('owner.')->group(function () {
+    Route::middleware('role.filter:owner')->prefix('owner')->name('owner.')->group(function () {
 
-    //     Route::get('/dashboard', [Owner\DashboardController::class, 'index']);
+         Route::get('/dashboard', [Owner\DashboardController::class, 'index']);
 
     //     // Katalog laporan untuk menu (6 grup, bukan 34 menu datar)
     //     Route::get('/laporan',           [Owner\LaporanKatalogController::class, 'index']);
@@ -390,5 +390,5 @@ Route::middleware(['auth:sanctum', 'auth.filter'])->group(function () {
 
     //     // Laporan - Ekspor (?format=pdf|xlsx&jenis=keuangan|kunjungan|klinis|obat&dari=&sampai=)
     //     Route::get('/laporan/ekspor', [Owner\LaporanEksporController::class, 'index']);
-    // });
+    });
 });
